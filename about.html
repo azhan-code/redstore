@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Website</title>
+    <style>
+        *{
+    margin: 0%;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+}
+body{
+    background: #080808;
+    color: #fff;
+}
+#header{
+    width: 100%;
+    height: 100vh;
+    background-image: url(images/background.png);
+    background-size: cover;
+    background-position: center;
+}
+.container{
+    padding: 10px 10%;
+}
+nav{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    
+    justify-content: space-between;
+}
+.logo{
+    width: 140px;   
+}
+ nav ul li {
+    display: inline-block;
+    list-style-type: none;
+    margin: 10px 20px;
+}
+nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 18px;
+    position: relative;
+}
+nav ul li a::after{
+   content: '';
+   width: 00%;
+   height: 3px;
+   background: #ff004f;
+   position: absolute;
+   left: 0;
+   bottom: -6px;
+   transition: 0.8s;
+}
+nav ul li a:hover::after{
+    width: 100%;
+}
+.heder-text{
+    margin-top: 20%;
+    font-size: 30px;
+}
+.heder-text h1{
+    font-size: 60px;
+    margin-top: 20px;
+}
+.heder-text h1 span{
+    color: #ff004f;
+}
+/* About Me */
+#about{
+    padding: 80px 0;
+    color: #ababab;
+}
+.row{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.about-col-1{
+    flex-basis: 35%;
+}
+.about-col-1 img {
+width: 100%;
+border-radius: 15px;
+}
+.about-col-2{
+    flex-basis: 60%;
+}
+.sub-title{
+    font-size: 60px;
+    font-weight: 600;
+    color: #fff;
+}
+.tab-titles{
+
+    display: flex;
+    margin: 20px 0 40px;
+}
+.tab-links{
+    margin-right: 50px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+}
+.tab-links::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 3px;
+    background: #ff004f;
+    transition: 0.5s;
+}
+.tab-links.active-link::after{
+width: 50%;
+}
+.tab-contents ul li {
+list-style: none;
+margin: 10px 0;
+}
+.tab-contents ul li span{
+    color: #ff004f;
+    font-size: 14px;
+}
+.tab-contents{
+    display: none;
+}
+.tab-contents.active-tab{
+    display: block;
+}
+/* services */
+#services{
+    padding: 30px 0;
+}
+.services-list{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-gap: 40px;
+    margin-top:  50px;
+}
+.services-list div{
+    background: #262626;
+    padding: 40px;
+    font-size: 13px;
+    font-weight: 300;
+    border-right: 10px ;
+    transition: background 0.5s, transform 0.5s;
+    border-radius: 15px;
+}
+.services-list div h2{
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+.services-list div a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 12px;
+    margin-top: 20px;
+    display: inline-block;
+}
+.services-list div:hover{
+    background: #ff004f;
+    transform: translateY(-10px);
+}
+/* portfolio */
+#portfolio{
+    padding: 50px 0;
+}
+.work-list{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-gap: 40px;
+    margin-top:  50px;
+}
+.work{
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+.work img{
+    width: 100%;
+    border-radius:  10px;
+    display: block;
+    transition: transform 0.5s;
+
+}
+.layer{
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(rgba(0,0,0, 0.6) , #ff004f );
+    border-radius: 10px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    text-align: center;
+    transition: height 0.5s;
+}
+.work:hover img{
+transform: scale(1.1);
+}
+.work:hover .layer{
+    height: 100%;
+}
+.btn{
+    display: block;
+    margin: 50px auto;
+    width: fit-content;
+    border: 1px solid #ff004f;
+    padding: 14px 50px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #fff;
+    transition: background 0.5s;
+}
+.btn:hover{
+    background: #ff004f;
+}
+/* contact */
+.contact-left{
+    flex-basis: 35%;
+}
+.contact-right{
+    flex-basis: 60%;
+}
+.contact-left p{
+    margin-top: 30px;
+}
+.btn.btn2{
+    display: inline-block;
+    background: #ff004f;
+}
+.contact-right form{
+    width: 100%;
+}
+form input,form textarea { 
+width: 100%;
+border: 0;
+outline: none;
+background: #262626;
+padding: 15px;
+margin: 15px 0;
+color: #fff;
+font-size: 18px;
+border-radius: 6px;
+}
+form .btn2{
+    padding: 14px 60px;
+    font-size: 18px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+html{
+    scroll-behavior: smooth;
+}
+.btn2:hover{
+    background:#fff;
+    color: #000;
+}
+.copyright{
+    width: 100%;
+    text-align: center;
+    padding: 25px 0;
+    background: #262626;
+    font-weight: 300;
+    margin-top: 20px;
+}
+/* css for small sccreen */
+@media only screen and (max-width: 600px){
+ #header{
+    background-image: url(images/phone-background.png);
+ }   
+ .heder-text{
+    margin-top: 100%;
+    font-size: 16px;
+ }
+ .heder-text h1{
+    font-size: 30px;
+ }
+}
+#msg{
+    color: #61b752;
+    margin-top: -40px;
+    display: block;
+}
+    </style>
+</head>
+<body>
+<div id="header">
+    <div class="container">
+        <nav>
+            <ul id="menuItems">
+                <li><a href="/e-comrecee web/index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="sign.html">Sign In</a></li>
+            </ul>
+        </nav>
+        <div class="heder-text">
+            <p>UI/UX Designer</p>
+            <h1>Hi, I'm <span>Azhan </span> <br> from Pakistan</h1>
+        </div>
+    </div>
+</div>
+<!-- ABOUT Me -->
+<div id="about">
+    <div class="container">
+        <div class="row">
+             <div class="about-col-1">
+                <img src="images/user.png" alt="">
+             </div>
+             <div class="about-col-2">
+                <h1 class="sub-title" >About Me</h1>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga, doloremque ipsa commodi ab suscipit dolore ut est! Ipsum porro qui a quaerat modi vero natus repudiandae quibusdam, minus corrupti ex voluptatem facilis blanditiis sint obcaecati adipisci nostrum magni iusto eos optio hic. Facere, accusantium cumque.</p>
+                <div class="tab-titles" >
+                    <p class="tab-links active-link "  onclick="opentab('skills')" >Skills</p>
+                    <p class="tab-links"  onclick="opentab('experince')" >Experince</p>
+                    <p class="tab-links"  onclick="opentab('education')" >Education</p>
+                </div>
+                <div class="tab-contents active-tab" id="skills" >
+                    <ul>
+                        <li><span>UI/UX</span><br>Desiging Web/App interfaces</li>
+                        <li><span>Web devolpment</span><br>Web Devolpment</li>
+                        <li><span>App Devolpment</span><br>App Devolpment</li>
+                    </ul>
+                </div>
+                <div class="tab-contents" id="experince" >
+                    <ul>
+                        <li><span>UI/UX</span><br>2 Years of Html 5 & css 3</li>
+                        <li><span>Web devolpment</span><br>Web Experince of 1 years</li>
+                        <li><span>App Devolpment</span><br>App Devolpment</li>
+                    </ul>
+                </div>
+                <div class="tab-contents" id="education" >
+                    <ul>
+                        <li><span>Middle</span><br>Rai naiz high school</li>
+                        <li><span>Matric</span><br>Rai naiz high school</li>
+                        <li><span>Javascript</span><br>Source Code</li>
+                    </ul>
+                </div>
+             </div>
+        </div>
+    </div>
+</div>
+<!-- services -->
+<div id="services">
+    <div class="container">
+        <h1 class="sub-title" >My Services</h1>
+        <div class="services-list">
+            <div>
+                <h2>
+                     Web design
+                </h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum corrupti exercitationem explicabo optio.</p>
+                <a href="#">Learn More</a>
+            </div>
+            <div>
+                <h2>
+                     UI/UX design
+                </h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum corrupti exercitationem explicabo optio.</p>
+                <a href="#">Learn More</a>
+            </div>
+            <div>
+                <h2>
+                     APP design
+                </h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum corrupti exercitationem explicabo optio.</p>
+                <a href="#">Learn More</a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<!-- portfolio -->
+<div id="portfolio">
+    <div class="container">
+        <h1 class="sub-title">
+       My work
+        </h1>
+        <div class="work-list">
+            <div class="work">
+                <img src="images/work-1.png" alt="">
+                <div class="layer">
+                    <h3>Socail Media App</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Atque, ab.</p>
+
+                </div>
+            </div>
+            <div class="work">
+                <img src="images/work-2.png" alt="">
+                <div class="layer">
+                    <h3>Socail Media App</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Atque, ab.</p>
+                    
+                </div>
+            </div>
+            <div class="work">
+                <img src="images/work-3.png" alt="">
+                <div class="layer">
+                    <h3>Socail Media App</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Atque, ab.</p>
+                    
+                </div>
+            </div>
+        </div>
+        <a href="#" class="btn" >See more</a>
+    </div>
+</div>
+<!-- contact -->
+<div id="contact">
+    <div class="container">
+        <div class="row">
+            <div class="contact-left">
+                <h1 class="sub-title" >Contact me</h1>
+                <p>Contact@example.com</p>
+                <p>1234567890</p>
+                <a href="images/cvvvv.jpg" download class="btn btn2 ">Download Cv</a>
+
+            </div>
+            <div class="contact-right">
+                <form name="submit-to-google-sheet" >
+              <input type="text" name="Name" placeholder="Enter your name" required>
+              <input type="email" name="Email" placeholder="email" required>
+              <textarea name="message" rows="6" required placeholder="Your message" ></textarea>
+              <button type="submit" class="btn btn2" >Submit</button>
+ 
+                </form>
+                <span id="msg"></span>
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>Copyright Azhan . Made by Crazy </p>
+    </div>
+</div>
+<!-- script -->
+<script>
+    var tablinks = document.getElementsByClassName("tab-links");
+    var tabcontents = document.getElementsByClassName("tab-contents");
+    function opentab(tabname){
+        for(tablink of tablinks){
+            tablink.classList.remove("active-link");
+        }
+        for(tabcontent of tabcontents){
+            tabcontent.classList.remove("active-tab");
+        }
+        event.currentTarget.classList.add("active-link");
+        document.getElementById(tabname).classList.add("active-tab");
+    }
+</script>
+<script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbwt2G0PY2hTdLdTgGhoirZMmjclJpqwvDeG4h0qi_rZIjyt2C2_USedwvlyu-75Mptg8g/exec'
+    const form = document.forms['submit-to-google-sheet']
+    const msg = document.getElementById("msg")
+    form.addEventListener('submit', e => {
+      e.preventDefault()
+      fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+        .then(response =>{ 
+            msg.innerHTML = "Message sent succesfully"
+            setTimeout(function(){
+                msg.innerHTML = ""
+            },5000 )
+            form.reset()
+         })
+        .catch(error => console.error('Error!', error.message))
+    })
+  </script>
+</body>
+</html>
